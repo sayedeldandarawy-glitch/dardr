@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصر المحروسة - دليل السياحة في مصر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 20,80 80,80" fill="%23fff" stroke="%23d4af37" stroke-width="3"/><circle cx="50" cy="30" r="8" fill="%23d4af37"/></svg>') center/contain no-repeat;
+        }
+
+        .site-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .site-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            background-color: #d4af37;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%23e8d5b7"/><polygon points="300,500 400,200 500,500" fill="%23d4af37" opacity="0.6"/><polygon points="600,480 700,180 800,480" fill="%23b8860b" opacity="0.6"/><polygon points="900,460 1000,160 1100,460" fill="%23daa520" opacity="0.6"/><circle cx="200" cy="100" r="80" fill="%23ff6b35" opacity="0.7"/><rect x="50" y="450" width="200" height="100" fill="%236b4e3d" opacity="0.8"/></svg>') center/cover;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4af37, #daa520);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Statistics Section */
+        .stats {
+            background: white;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Destinations Grid */
+        .destinations {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #d4af37, #daa520);
+            display: block;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .destination-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .destination-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .destination-card:hover .destination-overlay {
+            opacity: 1;
+        }
+
+        .destination-content {
+            padding: 2rem;
+        }
+
+        .destination-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .destination-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .destination-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-tag {
+            background: #f8f9fa;
+            color: #d4af37;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #e9ecef;
+        }
+
+        .visit-button {
+            background: linear-gradient(45deg, #d4af37, #daa520);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .visit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Tips Section */
+        .travel-tips {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section li {
+            margin-bottom: 0.5rem;
+            color: #bdc3c7;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 1rem;
+            text-align: center;
+            color: #95a5a6;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                text-align: center;
+            }
+            
+            .site-title {
+                font-size: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu {
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .nav-item {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom destination backgrounds */
+        .pyramids { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23e8d5b7"/><polygon points="100,200 150,100 200,200" fill="%23d4af37"/><polygon points="180,200 230,120 280,200" fill="%23b8860b"/><polygon points="260,200 310,140 360,200" fill="%23daa520"/><circle cx="50" cy="50" r="30" fill="%23ff6b35" opacity="0.8"/></svg>'); }
+        
+        .luxor { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23d2b48c"/><rect x="100" y="50" width="200" height="150" fill="%236b4e3d"/><rect x="120" y="70" width="20" height="130" fill="%238b4513"/><rect x="160" y="70" width="20" height="130" fill="%238b4513"/><rect x="200" y="70" width="20" height="130" fill="%238b4513"/><rect x="240" y="70" width="20" height="130" fill="%238b4513"/><rect x="280" y="70" width="20" height="130" fill="%238b4513"/><polygon points="90,50 200,20 310,50" fill="%23a0522d"/></svg>'); }
+        
+        .aswan { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%234682b4"/><rect x="0" y="200" width="400" height="50" fill="%236b4e3d"/><ellipse cx="200" cy="220" rx="150" ry="20" fill="%234682b4" opacity="0.6"/><path d="M50,200 Q100,180 150,200" fill="%23f4a460"/><path d="M250,200 Q300,180 350,200" fill="%23f4a460"/><circle cx="350" cy="70" r="40" fill="%23ffd700"/></svg>'); }
+        
+        .alexandria { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%234169e1"/><rect x="0" y="180" width="400" height="70" fill="%23f5deb3"/><rect x="150" y="100" width="100" height="80" fill="%23cd853f"/><circle cx="200" cy="140" r="30" fill="%23ff6347"/><rect x="190" y="110" width="20" height="30" fill="%23654321"/><rect x="170" y="160" width="60" height="20" fill="%23654321"/></svg>'); }
+        
+        .hurghada { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%2300bfff"/><rect x="0" y="200" width="400" height="50" fill="%23f5deb3"/><ellipse cx="100" cy="225" rx="30" ry="10" fill="%23ff6347"/><ellipse cx="200" cy="225" rx="40" ry="12" fill="%23ff1493"/><ellipse cx="320" cy="225" rx="35" ry="11" fill="%23ffd700"/><circle cx="350" cy="50" r="30" fill="%23ffd700"/></svg>'); }
+        
+        .sinai { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23f4a460"/><polygon points="200,50 100,200 300,200" fill="%236b4e3d"/><polygon points="150,80 120,150 180,150" fill="%238b4513"/><polygon points="250,90 220,160 280,160" fill="%23a0522d"/><circle cx="350" cy="60" r="25" fill="%23ff6347"/></svg>'); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div>
+                        <h1 class="site-title">مصر المحروسة</h1>
+                        <p class="site-subtitle">اكتشف عجائب أرض الفراعين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-menu">
+                <a href="#home" class="nav-item">الرئيسية</a>
+                <a href="#destinations" class="nav-item">الوجهات السياحية</a>
+                <a href="#tips" class="nav-item">نصائح السفر</a>
+                <a href="#contact" class="nav-item">اتصل بنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>أهلاً بك في مصر المحروسة</h1>
+                <p>اكتشف أجمل الوجهات السياحية في مصر، من أهرامات الجيزة الخالدة إلى معابد الأقصر الأسطورية، ومن شواطئ البحر الأحمر الساحرة إلى واحات الصحراء الغربية المذهلة</p>
+                <a href="#destinations" class="cta-button">ابدأ رحلتك الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">7000+</span>
+                    <span class="stat-label">سنة من التاريخ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">موقع أثري</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">مليون سائح سنوياً</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">مواقع تراث عالمي</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2 class="section-title">أشهر الوجهات السياحية في مصر</h2>
+            
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image pyramids">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">أهرامات الجيزة وأبو الهول</h3>
+                        <p class="destination-description">إحدى عجائب الدنيا السبع القديمة الوحيدة الباقية، تقف أهرامات الجيزة شاهدة على عظمة الحضارة المصرية القديمة منذ أكثر من 4500 عام.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">تراث عالمي</span>
+                            <span class="feature-tag">عجائب الدنيا</span>
+                            <span class="feature-tag">الآثار الفرعونية</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image luxor">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">الأقصر - متحف العالم المفتوح</h3>
+                        <p class="destination-description">عاصمة مصر القديمة (طيبة)، تضم أكبر تجمع للمعابد والمقابر الفرعونية في العالم، بما في ذلك معبد الكرنك ووادي الملوك.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">معبد الكرنك</span>
+                            <span class="feature-tag">وادي الملوك</span>
+                            <span class="feature-tag">معبد الأقصر</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image aswan">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">أسوان وأبو سمبل</h3>
+                        <p class="destination-description">جوهرة الجنوب المصري، تشتهر بجمال النيل والمعابد النوبية، وخاصة معبدا أبو سمبل الرائعان اللذان نقلا بالكامل لإنقاذهما من الغرق.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">معبد أبو سمبل</span>
+                            <span class="feature-tag">جزيرة فيلة</span>
+                            <span class="feature-tag">السد العالي</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image alexandria">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">الإسكندرية - عروس البحر المتوسط</h3>
+                        <p class="destination-description">مدينة الإسكندر الأكبر التاريخية، تجمع بين التراث الفرعوني واليوناني والروماني، وتشتهر بمكتبة الإسكندرية الحديثة وقلعة قايتباي.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">مكتبة الإسكندرية</span>
+                            <span class="feature-tag">قلعة قايتباي</span>
+                            <span class="feature-tag">المسرح الروماني</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image hurghada">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">الغردقة وشرم الشيخ</h3>
+                        <p class="destination-description">جنة محبي الرياضات المائية والاستجمام، تضم أجمل الشعاب المرجانية في العالم ومنتجعات عالمية فاخرة على ساحل البحر الأحمر.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">الغوص</span>
+                            <span class="feature-tag">الشعاب المرجانية</span>
+                            <span class="feature-tag">المنتجعات</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+
+                <div class="destination-card">
+                    <div class="destination-image sinai">
+                        <div class="destination-overlay"></div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-title">سيناء - أرض الفيروز</h3>
+                        <p class="destination-description">شبه جزيرة سيناء المقدسة، موطن جبل موسى ودير سانت كاترين، وواحدة من أجمل المحميات الطبيعية في الشرق الأوسط.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">جبل موسى</span>
+                            <span class="feature-tag">دير سانت كاترين</span>
+                            <span class="feature-tag">محمية طبيعية</span>
+                        </div>
+                        <a href="#" class="visit-button">اكتشف المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" class="travel-tips">
+        <div class="container">
+            <h2 class="section-title">نصائح مهمة للسفر إلى مصر</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🌞</div>
+                    <h3 class="tip-title">أفضل وقت للزيارة</h3>
+                    <p>يُف
